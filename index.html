@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swaadly — Creamy Chocolate Peanut Butter | Scroll Animation</title>
+  <link rel="icon" type="image/jpeg" href="./swaadly-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #1a0d07;
+      --cocoa: #2d160b;
+      --caramel: #7c3f19;
+      --amber: #e86a2c;
+      --cream: #fdf4e8;
+      --milk: #e7cfb6;
+      --glass-bg: rgba(26, 13, 7, 0.42);
+      --glass-border: rgba(253, 244, 232, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--espresso);
+      color: var(--cream);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--espresso);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Transparent Fixed Navigation Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 28px;
+      background: rgba(26, 13, 7, 0.18);
+      border-bottom: 1px solid rgba(253, 244, 232, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+    }
+
+    .topbar.scrolled {
+      background: rgba(26, 13, 7, 0.68);
+      border-bottom-color: rgba(253, 244, 232, 0.16);
+      padding: 11px 28px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(26, 13, 7, 0.28);
+      border: 1px solid rgba(253, 244, 232, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-link {
+      color: rgba(253, 244, 232, 0.85);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(253, 244, 232, 0.1);
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: rgba(232, 106, 44, 0.85);
+      box-shadow: 0 4px 14px rgba(232, 106, 44, 0.35);
+    }
+
+    .nav-toggle {
+      display: none;
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--cream);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 16px;
+      right: 16px;
+      z-index: 39;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(26, 13, 7, 0.88);
+      border: 1px solid rgba(253, 244, 232, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu .nav-link {
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 999px;
+      background: rgba(26, 13, 7, 0.28);
+      border: 1px solid rgba(253, 244, 232, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-decoration: none;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(232, 106, 44, 0.85);
+    }
+
+    .brand-logo-img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(253, 244, 232, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-logo-img {
+      width: clamp(92px, 12vw, 132px);
+      height: clamp(92px, 12vw, 132px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid rgba(253, 244, 232, 0.3);
+      box-shadow: 0 18px 46px rgba(20, 9, 4, 0.65), 0 0 0 8px rgba(232, 106, 44, 0.14);
+    }
+
+    .stitch-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stitch-footer-logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(200, 138, 83, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--cream);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(232, 106, 44, 0.25);
+      border-color: rgba(232, 106, 44, 0.65);
+    }
+
+    .ctrl-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .frame-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--milk);
+    }
+
+    /* Preload Status Bar */
+    .loader-pill {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.75rem;
+      color: var(--milk);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .loader-pill.done {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(253, 244, 232, 0.25);
+      border-top-color: var(--amber);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scroll Track & Sticky Stage */
+    .scroll-track {
+      position: relative;
+      height: 520vh;
+      width: 100%;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #a15a29 0%, #5e2e12 60%, #241107 100%);
+    }
+
+    #sequence-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle Vignette for Readability */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(26, 13, 7, 0) 45%, rgba(26, 13, 7, 0.52) 100%),
+        linear-gradient(to bottom, rgba(26, 13, 7, 0.36) 0%, rgba(26, 13, 7, 0) 20%, rgba(26, 13, 7, 0) 76%, rgba(26, 13, 7, 0.58) 100%);
+    }
+
+    /* Progress Bar */
+    .progress-rail {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(253, 244, 232, 0.12);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), #f5b47c, var(--cream));
+      transition: width 0.06s linear;
+    }
+
+    /* Story Overlays */
+    .story-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 28px;
+    }
+
+    .story-card {
+      position: absolute;
+      max-width: 680px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.12s linear, transform 0.12s linear;
+      will-change: opacity, transform;
+    }
+
+    .story-card.align-left {
+      left: 7vw;
+      text-align: left;
+      max-width: 440px;
+    }
+
+    .story-card.align-right {
+      right: 7vw;
+      text-align: right;
+      max-width: 440px;
+    }
+
+    .story-card.align-bottom {
+      bottom: 8vh;
+      max-width: 640px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f6c28b;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .headline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      text-shadow: 0 8px 34px rgba(20, 9, 4, 0.65);
+    }
+
+    .headline.medium {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+    }
+
+    .subcopy {
+      margin-top: 16px;
+      font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+      line-height: 1.6;
+      color: rgba(253, 244, 232, 0.88);
+      text-shadow: 0 4px 18px rgba(20, 9, 4, 0.7);
+    }
+
+    .scroll-cue {
+      margin-top: 32px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253, 244, 232, 0.85);
+    }
+
+    .cue-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--cream), transparent);
+      animation: cuePulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cuePulse {
+      0%, 100% { transform: scaleY(0.7); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .cta-row {
+      margin-top: 22px;
+      display: inline-flex;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn.primary {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(232, 106, 44, 0.4);
+    }
+
+    .cta-btn.primary:hover {
+      background: #f27a3d;
+      transform: translateY(-2px);
+    }
+
+    .cta-btn.ghost {
+      background: var(--glass-bg);
+      border-color: var(--glass-border);
+      color: var(--cream);
+      backdrop-filter: blur(12px);
+    }
+
+    .cta-btn.ghost:hover {
+      background: rgba(253, 244, 232, 0.14);
+      transform: translateY(-2px);
+    }
+
+    /* Post-Animation Stitch Sections (Features, Nutrition, Reviews, CTA, Footer) */
+    .stitch-sections {
+      position: relative;
+      z-index: 10;
+      background-color: #1f1109;
+      color: #f3f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .stitch-sections ::selection {
+      background: #c88a53;
+      color: #ffffff;
+    }
+
+    .stitch-container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .stitch-container {
+        padding: 0 2rem;
+      }
+    }
+
+    /* Feature Highlights */
+    .stitch-features {
+      padding: 5rem 0;
+      background-color: rgba(36, 20, 11, 0.5);
+      border-top: 1px solid rgba(92, 53, 32, 0.2);
+      border-bottom: 1px solid rgba(92, 53, 32, 0.2);
+    }
+
+    .stitch-section-head {
+      text-align: center;
+      max-width: 48rem;
+      margin: 0 auto 4rem;
+    }
+
+    .stitch-section-head h2 {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .stitch-section-head h2 {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+      }
+    }
+
+    .stitch-section-head p {
+      margin-top: 1rem;
+      color: #9ca3af;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .stitch-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .stitch-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .stitch-feature-card {
+      background-color: #3d2314;
+      padding: 2rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(92, 53, 32, 0.4);
+      transition: border-color 0.25s ease;
+    }
+
+    .stitch-feature-card:hover {
+      border-color: rgba(200, 138, 83, 0.5);
+    }
+
+    .stitch-feature-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      background-color: rgba(200, 138, 83, 0.1);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c88a53;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .stitch-feature-card:hover .stitch-feature-icon {
+      background-color: #c88a53;
+      color: #ffffff;
+    }
+
+    .stitch-feature-card h3 {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .stitch-feature-card p {
+      color: #9ca3af;
+      line-height: 1.625;
+      font-size: 0.98rem;
+    }
+
+    /* Nutrition Section */
+    .stitch-nutrition {
+      padding: 5rem 0;
+    }
+
+    .stitch-nutrition-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .stitch-nutrition-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stitch-nutrition-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .stitch-kicker {
+      color: #c88a53;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .stitch-nutrition-copy h2 {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .stitch-nutrition-copy h2 {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+      }
+    }
+
+    .stitch-nutrition-copy > p {
+      color: #d1d5db;
+      line-height: 1.65;
+    }
+
+    .stitch-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      color: #d1d5db;
+    }
+
+    .stitch-check-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .stitch-check-badge {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      background-color: rgba(34, 197, 94, 0.2);
+      color: #22c55e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .stitch-nutrition-card {
+      background-color: #3d2314;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(92, 53, 32, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stitch-tub-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: #c88a53;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.375rem 1rem;
+      border-bottom-left-radius: 0.75rem;
+    }
+
+    .stitch-nutrition-card h3 {
+      font-size: 1.5rem;
+      line-height: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .stitch-facts-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stitch-fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-top: 1px solid rgba(92, 53, 32, 0.3);
+      font-size: 0.98rem;
+    }
+
+    .stitch-fact-row:first-child {
+      border-top: none;
+    }
+
+    .stitch-fact-label {
+      color: #9ca3af;
+    }
+
+    .stitch-fact-value {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stitch-fact-value.peanut {
+      color: #c88a53;
+    }
+
+    .stitch-fact-value.verified {
+      color: #22c55e;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Customer Reviews */
+    .stitch-reviews {
+      padding: 5rem 0;
+      background-color: rgba(36, 20, 11, 0.4);
+      border-top: 1px solid rgba(92, 53, 32, 0.2);
+    }
+
+    .stitch-review-card {
+      background-color: #3d2314;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(92, 53, 32, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stitch-review-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stitch-stars {
+      color: #facc15;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+    }
+
+    .stitch-review-text {
+      color: #d1d5db;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .stitch-reviewer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(92, 53, 32, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .stitch-avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background-color: #c88a53;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .stitch-reviewer-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .stitch-reviewer-role {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    /* Call To Action */
+    .stitch-cta {
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #24140b 0%, #3d2314 50%, #24140b 100%);
+    }
+
+    .stitch-cta-inner {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .stitch-cta-card {
+      background-color: #3d2314;
+      border: 1px solid rgba(200, 138, 83, 0.3);
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .stitch-cta-card {
+        padding: 3.5rem;
+      }
+    }
+
+    .stitch-cta-card h2 {
+      font-size: 1.875rem;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .stitch-cta-card h2 {
+        font-size: 3rem;
+      }
+    }
+
+    .stitch-cta-card > p {
+      color: #d1d5db;
+      max-width: 36rem;
+      line-height: 1.6;
+    }
+
+    .stitch-buy-btn {
+      display: inline-block;
+      background-color: #c88a53;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.125rem;
+      padding: 1rem 2.5rem;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      box-shadow: 0 20px 25px -5px rgba(200, 138, 83, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stitch-buy-btn:hover {
+      background-color: #965e2b;
+      transform: scale(1.04);
+    }
+
+    .stitch-cta-note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    /* Footer */
+    .stitch-footer {
+      background-color: #24140b;
+      border-top: 1px solid rgba(92, 53, 32, 0.3);
+      padding: 3rem 0;
+    }
+
+    .stitch-footer-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .stitch-footer-inner {
+        flex-direction: row;
+        gap: 0;
+      }
+    }
+
+    .stitch-footer-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #c88a53;
+      letter-spacing: 0.04em;
+    }
+
+    .stitch-footer-copy {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .stitch-footer-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      color: #9ca3af;
+    }
+
+    .stitch-footer-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .stitch-footer-links a:hover {
+      color: #c88a53;
+    }
+
+    @media (max-width: 980px) {
+      .frame-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .topbar.scrolled {
+        padding: 10px 16px;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .controls .ctrl-btn#direction-btn {
+        display: none;
+      }
+
+      .story-card.align-left,
+      .story-card.align-right {
+        left: 24px;
+        right: 24px;
+        text-align: center;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Swaadly Home">
+      <img class="brand-logo-img" src="./swaadly-logo.jpg" alt="Swaadly Logo" />
+      <span class="brand-name">Swaadly</span>
+    </a>
+    <nav class="nav-menu" aria-label="Main navigation">
+      <a class="nav-link active" href="#top" data-nav="top">Experience</a>
+      <a class="nav-link" href="#features" data-nav="features">Features</a>
+      <a class="nav-link" href="#nutrition" data-nav="nutrition">Nutrition</a>
+      <a class="nav-link" href="#reviews" data-nav="reviews">Reviews</a>
+      <a class="nav-link" href="#buy" data-nav="buy">Order Now</a>
+    </nav>
+    <div class="controls">
+      <span class="frame-pill" id="frame-counter">Frame 001 / 270</span>
+      <button class="ctrl-btn" id="direction-btn" type="button" title="Toggle animation direction">Swirl → Tub</button>
+      <button class="ctrl-btn" id="autoplay-btn" type="button" title="Auto-play scroll animation">Auto Play</button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <a class="nav-link active" href="#top" data-nav="top">Experience</a>
+    <a class="nav-link" href="#features" data-nav="features">Features</a>
+    <a class="nav-link" href="#nutrition" data-nav="nutrition">Nutrition</a>
+    <a class="nav-link" href="#reviews" data-nav="reviews">Reviews</a>
+    <a class="nav-link" href="#buy" data-nav="buy">Order Now</a>
+  </nav>
+
+  <main id="top">
+    <section class="scroll-track" id="scroll-track" aria-label="Milk swirl forms Swaadly tub scroll animation">
+      <div class="stage">
+        <canvas id="sequence-canvas"></canvas>
+        <div class="vignette"></div>
+
+        <div class="story-layer">
+          <!-- Opening Hero -->
+          <div class="story-card" data-start="0.00" data-peak-start="0.00" data-peak-end="0.10" data-end="0.18">
+            <div class="hero-logo-wrap">
+              <img class="hero-logo-img" src="./swaadly-logo.jpg" alt="Swaadly Main Logo" />
+            </div>
+            <span class="eyebrow">Swaadly Signature Blend</span>
+            <h1 class="headline">Creamy Chocolate<br />Peanut Butter</h1>
+            <p class="subcopy">A rich swirl of silky milk, dark cocoa, and slow-roasted peanuts sculpted into every tub.</p>
+            <div class="scroll-cue">
+              <span>Scroll to swirl</span>
+              <span class="cue-line"></span>
+            </div>
+          </div>
+
+          <!-- Droplets / Awakening -->
+          <div class="story-card align-left" data-start="0.18" data-peak-start="0.24" data-peak-end="0.34" data-end="0.42">
+            <span class="eyebrow">01 · The First Drop</span>
+            <h2 class="headline medium">Slow-Roasted<br />To Perfection</h2>
+            <p class="subcopy">Every droplet begins with whole roasted peanuts ground velvety smooth until they gleam.</p>
+          </div>
+
+          <!-- Swirl Vortex -->
+          <div class="story-card align-right" data-start="0.44" data-peak-start="0.50" data-peak-end="0.60" data-end="0.68">
+            <span class="eyebrow">02 · The Vortex</span>
+            <h2 class="headline medium">Swirled In<br />Milk &amp; Cocoa</h2>
+            <p class="subcopy">Creamy milk ribbons fold into decadent chocolate in a seamless ribbon of pure indulgence.</p>
+          </div>
+
+          <!-- Tub Reveal -->
+          <div class="story-card align-bottom" data-start="0.80" data-peak-start="0.88" data-peak-end="1.00" data-end="1.05">
+            <span class="eyebrow">03 · Sealed Fresh</span>
+            <h2 class="headline medium">Pure Indulgence, Ready To Scoop</h2>
+            <div class="cta-row">
+              <a class="cta-btn primary" href="#features">Explore Features</a>
+              <button class="cta-btn ghost" id="replay-top-btn" type="button">Replay Swirl</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stitch-sections">
+      <!-- BEGIN: FeatureHighlights -->
+      <section class="stitch-features" id="features">
+        <div class="stitch-container">
+          <div class="stitch-section-head">
+            <h2>Why Swaadly Stands Out</h2>
+            <p>Crafted with precision to deliver unmatched flavor and supreme nutritional benefits.</p>
+          </div>
+          <div class="stitch-grid-3">
+            <!-- Feature 1 -->
+            <div class="stitch-feature-card">
+              <div class="stitch-feature-icon">💪</div>
+              <h3>110g Protein Packed</h3>
+              <p>
+                Fuel your muscles and stay fuller for longer with an exceptional protein profile designed for fitness enthusiasts and foodies alike.
+              </p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="stitch-feature-card">
+              <div class="stitch-feature-icon">🍫</div>
+              <h3>Rich Chocolate Taste</h3>
+              <p>
+                Blended with premium cocoa to provide a decadent, melt-in-your-mouth chocolate experience that satisfies every craving.
+              </p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="stitch-feature-card">
+              <div class="stitch-feature-icon">🌱</div>
+              <h3>Premium Ingredients</h3>
+              <p>
+                Sourced from the finest handpicked peanuts and natural components with zero artificial preservatives or trans fats.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: FeatureHighlights -->
+
+      <!-- BEGIN: NutritionSection -->
+      <section class="stitch-nutrition" id="nutrition">
+        <div class="stitch-container">
+          <div class="stitch-nutrition-grid">
+            <div class="stitch-nutrition-copy">
+              <span class="stitch-kicker">Nutritional Excellence</span>
+              <h2>Clean Energy in Every Spoonful</h2>
+              <p>
+                Whether you are spreading it on morning toast, adding it to your post-workout smoothie, or eating it straight from the jar, Swaadly delivers clean fuel without compromising on taste.
+              </p>
+              <ul class="stitch-check-list">
+                <li>
+                  <span class="stitch-check-badge">✓</span>
+                  <span>Zero Cholesterol &amp; Trans Fat Free</span>
+                </li>
+                <li>
+                  <span class="stitch-check-badge">✓</span>
+                  <span>High Dietary Fiber for Digestive Health</span>
+                </li>
+                <li>
+                  <span class="stitch-check-badge">✓</span>
+                  <span>Rich Source of Healthy Fats &amp; Minerals</span>
+                </li>
+              </ul>
+            </div>
+            <!-- Nutrition Facts Card Mockup -->
+            <div class="stitch-nutrition-card">
+              <div class="stitch-tub-tag">110g Tub</div>
+              <h3>Nutrition Highlights</h3>
+              <div class="stitch-facts-list">
+                <div class="stitch-fact-row">
+                  <span class="stitch-fact-label">Protein</span>
+                  <span class="stitch-fact-value">High Content</span>
+                </div>
+                <div class="stitch-fact-row">
+                  <span class="stitch-fact-label">Energy</span>
+                  <span class="stitch-fact-value">Nutrient Dense</span>
+                </div>
+                <div class="stitch-fact-row">
+                  <span class="stitch-fact-label">Flavor profile</span>
+                  <span class="stitch-fact-value peanut">Creamy Chocolate</span>
+                </div>
+                <div class="stitch-fact-row">
+                  <span class="stitch-fact-label">Quality Check</span>
+                  <span class="stitch-fact-value verified">● 100% Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: NutritionSection -->
+
+      <!-- BEGIN: CustomerReviews -->
+      <section class="stitch-reviews" id="reviews">
+        <div class="stitch-container">
+          <div class="stitch-section-head">
+            <h2>Loved by Fitness &amp; Food Lovers</h2>
+            <p>See what our community has to say about their favorite chocolate spread.</p>
+          </div>
+          <div class="stitch-grid-3">
+            <!-- Review 1 -->
+            <div class="stitch-review-card">
+              <div class="stitch-review-body">
+                <div class="stitch-stars">★★★★★</div>
+                <p class="stitch-review-text">
+                  "The texture is unbelievably smooth, and the chocolate flavor hits just right. Perfect addition to my morning oats!"
+                </p>
+              </div>
+              <div class="stitch-reviewer">
+                <div class="stitch-avatar">A</div>
+                <div>
+                  <p class="stitch-reviewer-name">Alex R.</p>
+                  <p class="stitch-reviewer-role">Fitness Enthusiast</p>
+                </div>
+              </div>
+            </div>
+            <!-- Review 2 -->
+            <div class="stitch-review-card">
+              <div class="stitch-review-body">
+                <div class="stitch-stars">★★★★★</div>
+                <p class="stitch-review-text">
+                  "Finally a healthy treat that doesn't taste like cardboard! The chocolate peanut butter combo is insanely addictive."
+                </p>
+              </div>
+              <div class="stitch-reviewer">
+                <div class="stitch-avatar">S</div>
+                <div>
+                  <p class="stitch-reviewer-name">Sarah M.</p>
+                  <p class="stitch-reviewer-role">Verified Buyer</p>
+                </div>
+              </div>
+            </div>
+            <!-- Review 3 -->
+            <div class="stitch-review-card">
+              <div class="stitch-review-body">
+                <div class="stitch-stars">★★★★★</div>
+                <p class="stitch-review-text">
+                  "High protein, amazing taste, and clean ingredients. Swaadly nailed this recipe completely."
+                </p>
+              </div>
+              <div class="stitch-reviewer">
+                <div class="stitch-avatar">K</div>
+                <div>
+                  <p class="stitch-reviewer-name">Kabir D.</p>
+                  <p class="stitch-reviewer-role">Personal Trainer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: CustomerReviews -->
+
+      <!-- BEGIN: CallToAction -->
+      <section class="stitch-cta" id="buy">
+        <div class="stitch-cta-inner">
+          <div class="stitch-cta-card">
+            <h2>Ready to Elevate Your Snack Game?</h2>
+            <p>
+              Grab your tub of Swaadly Creamy Chocolate Peanut Butter today and experience the ultimate blend of flavor and nutrition.
+            </p>
+            <div>
+              <a class="stitch-buy-btn" href="#buy">Buy Swaadly Now - $3.00</a>
+            </div>
+            <p class="stitch-cta-note">Fast shipping &amp; satisfaction guaranteed.</p>
+          </div>
+        </div>
+      </section>
+      <!-- END: CallToAction -->
+
+      <!-- BEGIN: MainFooter -->
+      <footer class="stitch-footer">
+        <div class="stitch-footer-inner">
+          <div class="stitch-footer-brand">
+            <img class="stitch-footer-logo-img" src="./swaadly-logo.jpg" alt="Swaadly Logo" />
+            <span class="stitch-footer-logo">SWAADLY</span>
+          </div>
+          <p class="stitch-footer-copy">
+            © 2025 Swaadly. All rights reserved. Crafted for health and taste.
+          </p>
+          <div class="stitch-footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+      </footer>
+      <!-- END: MainFooter -->
+    </div>
+  </main>
+
+  <div class="loader-pill" id="loader-pill">
+    <span class="loader-spinner"></span>
+    <span id="loader-text">Loading frames… 0%</span>
+  </div>
+
+  <div class="progress-rail">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <script>
+    (() => {
+      const TOTAL_FRAMES = 270;
+      const FRAME_PATH = (num) => `./frames/ezgif-frame-${String(num).padStart(3, '0')}.jpg`;
+
+      const canvas = document.getElementById('sequence-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const track = document.getElementById('scroll-track');
+      const progressFill = document.getElementById('progress-fill');
+      const frameCounter = document.getElementById('frame-counter');
+      const loaderPill = document.getElementById('loader-pill');
+      const loaderText = document.getElementById('loader-text');
+      const directionBtn = document.getElementById('direction-btn');
+      const autoplayBtn = document.getElementById('autoplay-btn');
+      const replayTopBtn = document.getElementById('replay-top-btn');
+      const replayBottomBtn = document.getElementById('replay-bottom-btn');
+      const storyCards = Array.from(document.querySelectorAll('.story-card'));
+
+      // State
+      const images = new Array(TOTAL_FRAMES); // 0-based index -> HTMLImageElement (frame index + 1)
+      let loadedCount = 0;
+      let reversed = true; // true = frame 270 -> 1 (Swirl forms bottle!)
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastDrawnIndex = -1;
+      let isAutoPlaying = false;
+      let autoPlayStartTime = 0;
+      let autoPlayStartProgress = 0;
+      const AUTO_PLAY_DURATION = 9500; // ms for full sequence
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        lastDrawnIndex = -1; // Force redraw
+        drawCurrentFrame();
+      }
+
+      function getFrameIndexFromProgress(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        const forwardIndex = Math.round(clamped * (TOTAL_FRAMES - 1));
+        return reversed ? (TOTAL_FRAMES - 1 - forwardIndex) : forwardIndex;
+      }
+
+      function findNearestLoaded(index) {
+        if (images[index] && images[index].complete && images[index].naturalWidth > 0) {
+          return images[index];
+        }
+        // Search outward for nearest loaded frame so canvas never flickers blank
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          const left = index - offset;
+          const right = index + offset;
+          if (left >= 0 && images[left] && images[left].complete && images[left].naturalWidth > 0) {
+            return images[left];
+          }
+          if (right < TOTAL_FRAMES && images[right] && images[right].complete && images[right].naturalWidth > 0) {
+            return images[right];
+          }
+        }
+        return null;
+      }
+
+      function drawCover(img) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        if (!iw || !ih) return;
+
+        const scale = Math.max(vw / iw, vh / ih);
+        const drawW = iw * scale;
+        const drawH = ih * scale;
+        const offsetX = (vw - drawW) * 0.5;
+        const offsetY = (vh - drawH) * 0.5;
+
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      }
+
+      function drawCurrentFrame() {
+        const index = getFrameIndexFromProgress(currentProgress);
+        if (index === lastDrawnIndex) return;
+
+        const img = findNearestLoaded(index);
+        if (!img) return;
+
+        drawCover(img);
+        lastDrawnIndex = index;
+
+        const displayStep = Math.round(currentProgress * (TOTAL_FRAMES - 1)) + 1;
+        frameCounter.textContent = `Frame ${String(displayStep).padStart(3, '0')} / ${TOTAL_FRAMES}`;
+      }
+
+      function updateStoryOverlays(p) {
+        for (const card of storyCards) {
+          const start = parseFloat(card.dataset.start);
+          const peakStart = parseFloat(card.dataset.peakStart);
+          const peakEnd = parseFloat(card.dataset.peakEnd);
+          const end = parseFloat(card.dataset.end);
+
+          let opacity = 0;
+          let shift = 24;
+
+          if (p >= start && p <= end) {
+            if (p < peakStart) {
+              const t = (p - start) / Math.max(0.0001, peakStart - start);
+              opacity = t;
+              shift = (1 - t) * 24;
+            } else if (p <= peakEnd) {
+              opacity = 1;
+              shift = 0;
+            } else {
+              const t = (p - peakEnd) / Math.max(0.0001, end - peakEnd);
+              opacity = 1 - t;
+              shift = -t * 18;
+            }
+          }
+
+          card.style.opacity = opacity.toFixed(3);
+          card.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+        }
+      }
+
+      function computeScrollProgress() {
+        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        return Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      }
+
+      function stopAutoPlay() {
+        if (!isAutoPlaying) return;
+        isAutoPlaying = false;
+        autoplayBtn.classList.remove('active');
+        autoplayBtn.textContent = 'Auto Play';
+      }
+
+      function tick(now) {
+        if (isAutoPlaying) {
+          const elapsed = now - autoPlayStartTime;
+          const next = Math.min(1, autoPlayStartProgress + elapsed / AUTO_PLAY_DURATION);
+          const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: next * maxScroll, behavior: 'auto' });
+          targetProgress = next;
+          if (next >= 1) {
+            stopAutoPlay();
+          }
+        } else {
+          targetProgress = computeScrollProgress();
+        }
+
+        // Smooth lerp for silky frame scrubbing
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.0001) {
+          currentProgress += diff * 0.14;
+        } else {
+          currentProgress = targetProgress;
+        }
+
+        drawCurrentFrame();
+        updateStoryOverlays(currentProgress);
+        progressFill.style.width = `${(currentProgress * 100).toFixed(2)}%`;
+
+        requestAnimationFrame(tick);
+      }
+
+      // Smart prioritized frame preloading
+      function loadFrame(index) {
+        return new Promise((resolve) => {
+          if (images[index]) return resolve();
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => {
+            loadedCount++;
+            const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+            loaderText.textContent = `Loading frames… ${pct}%`;
+            if (loadedCount === 1 || index === getFrameIndexFromProgress(currentProgress)) {
+              lastDrawnIndex = -1;
+              drawCurrentFrame();
+            }
+            if (loadedCount >= TOTAL_FRAMES) {
+              loaderPill.classList.add('done');
+            }
+            resolve();
+          };
+          img.onerror = () => {
+            loadedCount++;
+            resolve();
+          };
+          images[index] = img;
+          img.src = FRAME_PATH(index + 1);
+        });
+      }
+
+      async function preloadAllFrames() {
+        const order = [];
+        const seen = new Set();
+        const pushUnique = (i) => {
+          if (i >= 0 && i < TOTAL_FRAMES && !seen.has(i)) {
+            seen.add(i);
+            order.push(i);
+          }
+        };
+
+        // First load endpoints + every 12th frame for instant interactivity
+        pushUnique(TOTAL_FRAMES - 1);
+        pushUnique(0);
+        for (let i = 0; i < TOTAL_FRAMES; i += 12) pushUnique(i);
+        // Then fill every 4th frame
+        for (let i = 0; i < TOTAL_FRAMES; i += 4) pushUnique(i);
+        // Finally fill all remaining frames
+        for (let i = TOTAL_FRAMES - 1; i >= 0; i--) pushUnique(i);
+
+        // Concurrent batch loader
+        const CONCURRENCY = 8;
+        let cursor = 0;
+        const workers = Array.from({ length: CONCURRENCY }, async () => {
+          while (cursor < order.length) {
+            const idx = order[cursor++];
+            await loadFrame(idx);
+          }
+        });
+        await Promise.all(workers);
+      }
+
+      // Event Listeners
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('wheel', stopAutoPlay, { passive: true });
+      window.addEventListener('touchstart', stopAutoPlay, { passive: true });
+
+      directionBtn.addEventListener('click', () => {
+        reversed = !reversed;
+        directionBtn.textContent = reversed ? 'Swirl → Tub' : 'Tub → Swirl';
+        lastDrawnIndex = -1;
+        drawCurrentFrame();
+      });
+
+      autoplayBtn.addEventListener('click', () => {
+        if (isAutoPlaying) {
+          stopAutoPlay();
+          return;
+        }
+        const current = computeScrollProgress();
+        autoPlayStartProgress = current >= 0.99 ? 0 : current;
+        if (current >= 0.99) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          currentProgress = 0;
+        }
+        autoPlayStartTime = performance.now();
+        isAutoPlaying = true;
+        autoplayBtn.classList.add('active');
+        autoplayBtn.textContent = 'Pause';
+      });
+
+      const scrollToTop = () => {
+        stopAutoPlay();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      if (replayTopBtn) replayTopBtn.addEventListener('click', scrollToTop);
+      if (replayBottomBtn) replayBottomBtn.addEventListener('click', scrollToTop);
+
+      // Transparent navbar scroll state, mobile toggle, and active section highlight
+      const topbar = document.getElementById('topbar');
+      const navToggle = document.getElementById('nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link[data-nav]'));
+      const sectionIds = ['features', 'nutrition', 'reviews', 'buy'];
+
+      const setActiveNav = (id) => {
+        for (const link of navLinks) {
+          link.classList.toggle('active', link.dataset.nav === id);
+        }
+      };
+
+      const updateNavOnScroll = () => {
+        const y = window.scrollY;
+        if (topbar) topbar.classList.toggle('scrolled', y > 40);
+
+        const marker = y + window.innerHeight * 0.35;
+        let current = 'top';
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= marker) {
+            current = id;
+          }
+        }
+        setActiveNav(current);
+      };
+
+      window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+      updateNavOnScroll();
+
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+          navToggle.textContent = isOpen ? '✕' : '☰';
+        });
+      }
+
+      for (const link of navLinks) {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          e.preventDefault();
+          stopAutoPlay();
+          if (mobileMenu && mobileMenu.classList.contains('open')) {
+            mobileMenu.classList.remove('open');
+            if (navToggle) {
+              navToggle.setAttribute('aria-expanded', 'false');
+              navToggle.textContent = '☰';
+            }
+          }
+          if (href === '#top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      }
+
+      // Init
+      resizeCanvas();
+      targetProgress = computeScrollProgress();
+      currentProgress = targetProgress;
+      updateStoryOverlays(currentProgress);
+      preloadAllFrames();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
